@@ -1,0 +1,36 @@
+﻿<Window x:Class="GWschedule.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:GWschedule"
+        Title="Modern Scheduler" Height="750" Width="1000" Background="#F8F9FA"
+        WindowStartupLocation="CenterScreen" MinWidth="600" MinHeight="450">
+        
+    <Window.Resources>
+        <Style x:Key="DateButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E9ECEF"/>
+            <Setter Property="BorderThickness" Value="0.5"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" Padding="5">
+                            <ContentPresenter />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Viewbox Stretch="Uniform">
+        <Grid Width="1000" Height="750">
+            <local:CalendarView x:Name="CalendarControl" Visibility="Visible"/>
+            
+            <local:DetailView x:Name="DetailControl" Visibility="Collapsed"/>
+        </Grid>
+    </Viewbox>
+</Window>
